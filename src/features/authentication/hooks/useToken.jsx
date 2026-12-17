@@ -129,11 +129,18 @@ function safeDecodeURIComponent(value) {
 
 
 function SaveUser(userToken) {
+  // Verification challenges and reauthentication grants are never login sessions.
+  if (userToken?.status === 'verification_required' || typeof userToken?.authToken?.token !== 'string' || !userToken.authToken.token) {
+    throw new Error('A completed authentication response is required.');
+  }
   var d = new Date();
   d.setMinutes(d.getMinutes() + 25);
   userToken.expire = d;
 
-  localStorage.setItem('token', JSON.stringify(userToken));
+  const session = { ...userToken };
+  delete session.trustedBrowserToken;
+  delete session.trustedBrowserExpiresAt;
+  localStorage.setItem('token', JSON.stringify(session));
 }
 
 function ClearUser() {

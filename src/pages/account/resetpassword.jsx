@@ -2,6 +2,7 @@ import React, { useState } from "react";
 import { SendRequest } from '../../hooks/usePost';
 import { useTheme } from '../../hooks/useTheme';
 import DataLoading from '../../components/dataLoading';
+import { forgetTrustedBrowser } from '../../features/authentication/trustedBrowser';
 
 const ResetPassword = () => {
   const queryParams = new URLSearchParams(window.location.search)
@@ -49,6 +50,7 @@ const ResetPassword = () => {
     };
 
     SendRequest("PUT", `/Authentication/ResetPassword`, updated, () => {
+      forgetTrustedBrowser(username);
       var successAlert = document.getElementById('passwordSuccess');
       successAlert.classList.remove('d-none');
     }, () => {

@@ -12,6 +12,15 @@ const Profile = () => {
     <div className="container-xl">
       <div className="row">
         <div className="col-lg-8">
+          <div className="card mb-3">
+            <div className="card-body d-flex flex-wrap align-items-center gap-3">
+              <div className="flex-fill">
+                <h3 className="mb-1">Two-step verification</h3>
+                <p className="text-secondary mb-0">Manage your authenticator, recovery codes, and remembered browsers.</p>
+              </div>
+              <a href="/account/security" className="btn btn-primary">Account security</a>
+            </div>
+          </div>
           <div className="row">
             <div className="col">
               <div className="card">

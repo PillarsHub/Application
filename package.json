@@ -21,6 +21,7 @@
     "monaco-editor": "^0.52.2",
     "monaco-graphql": "^1.7.3",
     "mustache": "^4.2.0",
+    "qrcode": "^1.5.4",
     "react": "^19.2.3",
     "react-apexcharts": "1.9",
     "react-datepicker": "^7.3.0",

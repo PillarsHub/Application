@@ -152,6 +152,7 @@ const router = createBrowserRouter([
     children: [
       { index: true, lazy: lazyRoute(() => import("./pages/account/environments/environmentList.jsx")) },
       { path: "profile", lazy: lazyRoute(() => import("./pages/account/profile.jsx")) },
+      { path: "security", lazy: lazyRoute(() => import("./pages/account/security.jsx")) },
       { path: "environments", lazy: lazyRoute(() => import("./pages/account/environments/environmentList.jsx")) },
       { path: "environments/:id", lazy: lazyRoute(() => import("./pages/account/environments/environementDetail.jsx")) },
       { path: "environments/:environmentId/webhooklogs/:subscriptionId", lazy: lazyRoute(() => import("./pages/account/environments/webHookLogs.jsx")) },

@@ -2,6 +2,7 @@ import React, { useState,  useEffect } from 'react';
 import PropTypes from 'prop-types';
 import { SendRequest } from '../../../hooks/usePost.js';
 import { GetUser } from "../hooks/useToken.jsx";
+import { forgetTrustedBrowser } from '../trustedBrowser';
 
 const ChangePassword = ({ userId, username }) => {
   const [passwordUpdate, setPasswordUpdate] = useState({});
@@ -62,6 +63,7 @@ const ChangePassword = ({ userId, username }) => {
     };
 
     SendRequest("PUT", `/Authentication/ResetPassword`, updated, () => {
+      if (requireCurrent) forgetTrustedBrowser(username);
       var successAlert = document.getElementById('passwordSuccess');
       successAlert.classList.remove('d-none');
     }, (error, code) => {

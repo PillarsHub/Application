@@ -12,6 +12,7 @@
 # production
 /build
 /dist
+/docs
 
 # Tabler distribution assets, generated from the pinned npm package
 /public/vendor/tabler/
